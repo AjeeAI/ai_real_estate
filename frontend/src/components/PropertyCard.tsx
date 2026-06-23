@@ -1,6 +1,7 @@
-import Image from 'next/image';
+import { Heart, BedDouble, Bath, Ruler, Sparkles } from 'lucide-react';
 
-interface PropertyProps {
+// Assuming this is your interface based on your seed data
+interface PropertyCardProps {
   id: string;
   imageUrl: string;
   price: string;
@@ -8,63 +9,79 @@ interface PropertyProps {
   beds: number;
   baths: number;
   sqft: string;
-  aiTags: string[];
+  aiTags?: string[];
   featured?: boolean;
 }
 
-export default function PropertyCard({ id, imageUrl, price, address, beds, baths, sqft, aiTags, featured }: PropertyProps) {
+export default function PropertyCard({
+  imageUrl,
+  price,
+  address,
+  beds,
+  baths,
+  sqft,
+  aiTags = [],
+  featured = false,
+}: PropertyCardProps) {
   return (
-    <div className="group block w-full rounded-2xl overflow-hidden bg-surface-lowest border border-outline-variant/30 hover:shadow-[0px_12px_32px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer flex flex-col">
+    <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30 transition-transform hover:shadow-md group">
       
       {/* Image Container */}
-      <div className="relative h-64 w-full overflow-hidden shrink-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-          style={{ backgroundImage: `url('${imageUrl}')` }}
-        ></div>
+      <div className="relative h-64 w-full">
+        {/* Placeholder for actual next/image or img tag */}
+        <img 
+          src={imageUrl} 
+          alt={address} 
+          className="w-full h-full object-cover"
+        />
         
-        {/* Top Badges */}
-        <div className="absolute top-4 left-4 flex gap-2">
-          {featured && (
-            <span className="bg-white text-on-surface px-3 py-1 rounded-full text-xs font-semibold shadow-sm">
-              Featured Listing
-            </span>
-          )}
-        </div>
-        
-        {/* Favorite Button */}
-        <button className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface hover:bg-white hover:text-error transition-colors shadow-sm">
-          <span className="material-symbols-outlined text-[20px]">favorite_border</span>
+        {/* Featured Badge */}
+        {featured && (
+          <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary">
+            Featured Listing
+          </div>
+        )}
+
+        {/* Favorite Button (Replaced favorite_border) */}
+        <button className="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+          <Heart className="w-4 h-4" />
         </button>
       </div>
 
       {/* Content Container */}
-      <div className="p-5 flex flex-col flex-grow">
-        <h3 className="text-2xl font-bold text-on-surface mb-2 tracking-tight">{price}</h3>
-        <p className="text-sm text-on-surface-variant mb-4 line-clamp-2">{address}</p>
-        
-        {/* Specs Pills */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          <div className="flex items-center gap-1 border border-outline-variant/50 rounded-full px-3 py-1 text-xs font-medium text-on-surface-variant">
-            <span className="material-symbols-outlined text-[16px]">bed</span> {beds} Bed
+      <div className="p-5">
+        <h3 className="text-2xl font-bold text-on-surface mb-1">{price}</h3>
+        <p className="text-sm text-on-surface-variant mb-4 truncate">{address}</p>
+
+        {/* Stats Row (Replaced bed, shower, square_foot) */}
+        <div className="flex items-center gap-3 mb-4 flex-wrap">
+          <div className="flex items-center gap-1.5 text-sm text-on-surface border border-outline-variant/50 px-2.5 py-1 rounded-full">
+            <BedDouble className="w-4 h-4 text-on-surface-variant" />
+            <span className="font-medium">{beds} <span className="text-on-surface-variant font-normal">Bed</span></span>
           </div>
-          <div className="flex items-center gap-1 border border-outline-variant/50 rounded-full px-3 py-1 text-xs font-medium text-on-surface-variant">
-            <span className="material-symbols-outlined text-[16px]">shower</span> {baths} Bath
+          
+          <div className="flex items-center gap-1.5 text-sm text-on-surface border border-outline-variant/50 px-2.5 py-1 rounded-full">
+            <Bath className="w-4 h-4 text-on-surface-variant" />
+            <span className="font-medium">{baths} <span className="text-on-surface-variant font-normal">Bath</span></span>
           </div>
-          <div className="flex items-center gap-1 border border-outline-variant/50 rounded-full px-3 py-1 text-xs font-medium text-on-surface-variant">
-            <span className="material-symbols-outlined text-[16px]">square_foot</span> {sqft} sqft
+          
+          <div className="flex items-center gap-1.5 text-sm text-on-surface border border-outline-variant/50 px-2.5 py-1 rounded-full">
+            <Ruler className="w-4 h-4 text-on-surface-variant" />
+            <span className="font-medium">{sqft} <span className="text-on-surface-variant font-normal">sqft</span></span>
           </div>
         </div>
 
-        {/* AI Tags - Pushed to bottom */}
-        <div className="flex flex-wrap gap-2 mt-auto">
-          {aiTags.map(tag => (
-            <span key={tag} className="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-sm text-xs font-medium flex items-center gap-1">
-              <span className="material-symbols-outlined text-[14px]">auto_awesome</span>
-              {tag}
-            </span>
-          ))}
-        </div>
+        {/* AI Tags Row (Replaced auto_awesome) */}
+        {aiTags && aiTags.length > 0 && (
+          <div className="flex items-center gap-4 mt-2">
+            {aiTags.map((tag, idx) => (
+              <div key={idx} className="flex items-center gap-1 text-xs font-semibold text-primary">
+                <Sparkles className="w-3.5 h-3.5" />
+                {tag}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Bot } from 'lucide-react'; // <-- 1. Import the Lucide icon
 
 export default function CuratedCollections() {
   return (
@@ -50,10 +51,9 @@ export default function CuratedCollections() {
 
         {/* Promo Feature (Spans 2 columns) */}
         <div className="md:col-span-2 relative rounded-[16px] overflow-hidden group cursor-pointer shadow-sm hover:shadow-[0px_12px_32px_rgba(0,0,0,0.08)] transition-shadow bg-surface-container flex items-center justify-center p-8">
-          <div className="text-center max-w-lg">
-            <span className="material-symbols-outlined text-primary text-4xl mb-4">
-              smart_toy
-            </span>
+          <div className="text-center max-w-lg flex flex-col items-center">
+            {/* 2. Replaced smart_toy with Lucide Bot */}
+            <Bot className="text-primary w-10 h-10 mb-4" strokeWidth={1.5} />
             <h3 className="text-2xl font-semibold text-on-surface mb-2">Let AI Find It For You</h3>
             <p className="text-base text-on-surface-variant mb-6 leading-relaxed">
               Our elite digital concierge analyzes thousands of data points to find properties that perfectly match your lifestyle.

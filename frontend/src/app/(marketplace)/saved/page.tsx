@@ -1,4 +1,5 @@
 import PropertyCard from "@/components/PropertyCard";
+import { Sparkles, BellRing, Heart } from "lucide-react"; // <-- 1. Import Lucide icons
 
 export default function SavedPage() {
   // A mix of Buy and Rent properties to simulate a user's saved list
@@ -56,7 +57,8 @@ export default function SavedPage() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
           
           <div className="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0 shadow-inner relative z-10">
-            <span className="material-symbols-outlined text-2xl">auto_awesome</span>
+            {/* 2. Replaced auto_awesome */}
+            <Sparkles className="w-6 h-6" />
           </div>
           
           <div className="relative z-10 flex-1">
@@ -68,7 +70,8 @@ export default function SavedPage() {
 
           <div className="relative z-10 shrink-0 self-start md:self-center">
             <button className="bg-primary text-white text-sm font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity shadow-sm flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px]">notifications_active</span>
+              {/* 3. Replaced notifications_active */}
+              <BellRing className="w-[18px] h-[18px]" />
               Alert Me
             </button>
           </div>
@@ -77,7 +80,7 @@ export default function SavedPage() {
         {/* Filters / Tabs */}
         <div className="flex items-center gap-2 border-b border-outline-variant/30 mb-8 pb-4">
           <button className="px-4 py-2 bg-on-surface text-background rounded-full text-sm font-semibold transition-colors">
-            All (3)
+            All ({savedProperties.length})
           </button>
           <button className="px-4 py-2 text-on-surface-variant hover:bg-surface-variant/50 rounded-full text-sm font-semibold transition-colors">
             Buy (2)
@@ -97,7 +100,8 @@ export default function SavedPage() {
         ) : (
           /* Empty State */
           <div className="py-24 flex flex-col items-center justify-center text-center bg-surface-bright rounded-2xl border border-outline-variant/30 border-dashed">
-            <span className="material-symbols-outlined text-6xl text-outline-variant mb-4">favorite_border</span>
+            {/* 4. Replaced favorite_border */}
+            <Heart className="w-16 h-16 text-outline-variant mb-4" strokeWidth={1.5} />
             <h3 className="text-xl font-bold text-on-surface mb-2">No saved properties yet</h3>
             <p className="text-on-surface-variant max-w-md">Browse our collection of luxury homes and click the heart icon to save your favorites here.</p>
           </div>

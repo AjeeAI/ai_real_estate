@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     # Supabase config
     SUPABASE_URL: str = ""
     SUPABASE_KEY: str = ""
+    DATABASE_URL: str = ""
+    SUPABASE_SERVICE_KEY: str = ""
     
     # LLM config
     OPENAI_API_KEY: str = ""
